@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and profile preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Full display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "phone": { "type": "string", "description": "Optional phone number." },
+        "address": { "type": "string", "description": "Default shipping address." },
+        "photoUrl": { "type": "string", "description": "Profile avatar URL." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ur", "hi", "ar"] },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "email", "preferredLanguage", "role", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace product catalog record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "tryOnSupported": { "type": "boolean" },
+        "tryOnCategory": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "deliveryInfo": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "category", "price", "discountPercent", "tryOnSupported", "active", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart line item under a user subcollection.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "selectedColor": { "type": "string" },
+        "selectedSize": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "name", "unitPrice", "quantity", "selectedColor", "selectedSize", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved favorite product under a user subcollection.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "discountPercent": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "name", "price", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with tracking status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "CARD", "WALLET"] },
+        "itemSummary": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PLACED", "CONFIRMED", "PACKED", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "trackingCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "shippingAddress", "paymentMethod", "itemSummary", "itemCount", "totalAmount", "status", "trackingCode", "createdAt", "updatedAt"]
+    },
+    "SavedDesign": {
+      "title": "SavedDesign",
+      "description": "Saved wish, celebration card, invitation design, or try-on metadata record.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "designType": { "type": "string", "enum": ["BIRTHDAY", "NEW_YEAR", "WISH", "INVITATION", "TRY_ON"] },
+        "category": { "type": "string" },
+        "language": { "type": "string" },
+        "senderName": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "venue": { "type": "string" },
+        "messageText": { "type": "string" },
+        "templateStyle": { "type": "string" },
+        "accentColorHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "designType", "category", "language", "messageText", "templateStyle", "createdAt", "updatedAt"]
+    },
+    "PromoBanner": {
+      "title": "PromoBanner",
+      "description": "Promotional banner displayed on the home screen.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "tag": { "type": "string" },
+        "targetSection": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "targetSection", "active", "createdAt", "updatedAt"]
+    },
+    "StudioTemplate": {
+      "title": "StudioTemplate",
+      "description": "Editable wish or invitation template managed by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "templateGroup": { "type": "string", "enum": ["WISH", "INVITATION"] },
+        "category": { "type": "string" },
+        "language": { "type": "string" },
+        "sampleMessage": { "type": "string" },
+        "styleKey": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "templateGroup", "category", "sampleMessage", "styleKey", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document isolated to owner and admins."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Per-user shopping cart items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Per-user wishlist favorites."
+    },
+    "/users/{userId}/designs/{designId}": {
+      "schema": { "$ref": "#/entities/SavedDesign" },
+      "description": "Per-user saved birthday, New Year, invitation, and try-on design records."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "SHEERAZ product catalog managed by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated to ordering user and admins."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/PromoBanner" },
+      "description": "Promotional home banners managed by admins."
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/StudioTemplate" },
+      "description": "Celebration and invitation card templates managed by admins."
+    }
+  }
+}

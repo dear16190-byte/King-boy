@@ -1,0 +1,6 @@
+{
+  "name": "SHEERAZ",
+  "description": "Shop • Try • Create • Celebrate — Luxury e-commerce with AI virtual try-on, wishes & celebrations studio, and invitation card maker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
